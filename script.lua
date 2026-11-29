@@ -1,9 +1,5 @@
-local library = game:GetService("CorePackages")
-    .Workspace.Packages._Workspace.BuildExperience
-    .BuildExperience.Components.Library
+local cp = game:GetService("CorePackages")
+print("CorePackages :", cp.Name)
 
-print("=== CONTENU DE LIBRARY ===")
-
-for _, obj in ipairs(library:GetChildren()) do
-    print(obj.Name, obj.ClassName)
-end
+local library = cp.Workspace.Packages._Workspace.BuildExperience.BuildExperience.Components.Library
+print("Library :", library:GetFullName())
