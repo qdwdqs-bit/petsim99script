@@ -1,28 +1,41 @@
-local success, result = pcall(function()
-    local ReplicatedStorage = game:GetService("ReplicatedStorage")
-    local Library = ReplicatedStorage:WaitForChild("Library")
 
-    local GUI = require(Library.Client.GUI)
-    local MachineScreens = require(Library.Client.MachineScreens)
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-    print("[Mailbox] Modules détectés.")
+local player = Players.LocalPlayer
 
-    local mailbox = GUI.MailboxMachine()
+print("[Mailbox] Démarrage pour :", player.Name)
 
-    if mailbox and mailbox.Frame then
-        mailbox.Frame.Visible = true
+local Library = ReplicatedStorage:WaitForChild("Library", 10)
 
-        local sendFrame = mailbox.Frame:FindFirstChild("SendFrame")
+if not Library then
+    warn("[Mailbox] Library introuvable dans ReplicatedStorage.")
+    return
+end
 
-        if sendFrame then
-            sendFrame.Visible = true
-            print("[Mailbox] Onglet Send trouvé.")
-        else
-            warn("[Mailbox] SendFrame introuvable.")
-        end
-    end
-end)
+local Client = Library:WaitForChild("Client", 10)
+
+if not Client then
+    warn("[Mailbox] Library.Client introuvable.")
+    return
+end
+
+local GUI_Module = Client:FindFirstChild("GUI")
+local MachineScreens_Module = Client:FindFirstChild("MachineScreens")
+
+print("[Mailbox] GUI :", GUI_Module and GUI_Module.ClassName or "Introuvable")
+print("[Mailbox] MachineScreens :", MachineScreens_Module and MachineScreens_Module.ClassName or "Introuvable")
+
+if not GUI_Module or not GUI_Module:IsA("ModuleScript") then
+    warn("[Mailbox] GUI n'est pas un ModuleScript accessible.")
+    return
+end
+
+local success, GUI = pcall(require, GUI_Module)
 
 if not success then
-    warn("[Mailbox] Erreur : " .. tostring(result))
+    warn("[Mailbox] Impossible de charger GUI :", GUI)
+    return
 end
+
+print("[Mailbox] Module GUI chargé.")
