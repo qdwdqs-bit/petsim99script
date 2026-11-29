@@ -1,6 +1,9 @@
-local path = game:GetService("CorePackages")
-    .Workspace.Packages._Workspace.BuildExperience.BuildExperience.Components
+local library = game:GetService("CorePackages")
+    .Workspace.Packages._Workspace.BuildExperience
+    .BuildExperience.Components.Library
 
-print("Library :", path:FindFirstChild("Library"))
-print("Mailbox :", path:FindFirstChild("Library")
-    and path.Library:FindFirstChild("Mailbox"))
+print("=== CONTENU DE LIBRARY ===")
+
+for _, obj in ipairs(library:GetChildren()) do
+    print(obj.Name, obj.ClassName)
+end
